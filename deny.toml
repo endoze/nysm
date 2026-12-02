@@ -4,4 +4,6 @@ all-features = true
 [advisories]
 unmaintained = "workspace"
 yanked = "deny"
-ignore = []
+ignore = [
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x is affected only with the nightly unstable_avx512 cfg, which nysm never sets; crypto_box has no stable release on dalek 5" },
+]
