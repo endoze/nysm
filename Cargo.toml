@@ -33,7 +33,7 @@ aws-config = "1.13.3"
 aws-sdk-secretsmanager = { version = "1.129.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
 aws-types = "1.7.0"
 base64 = "0.23"
-bat = "0.26"
+bat = "0.27"
 clap = { version = "4.6", features = ["derive", "env"]}
 crypto_box = { version = "0.9", features = ["seal"] }
 octocrab = "0.54"
