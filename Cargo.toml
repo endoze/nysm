@@ -36,12 +36,12 @@ base64 = "0.23"
 bat = "0.27"
 clap = { version = "4.6", features = ["derive", "env"]}
 crypto_box = { version = "0.9", features = ["seal"] }
-octocrab = "0.54"
+octocrab = "0.55"
 reqwest = { version = "0.13", features = ["json", "query", "rustls-no-provider"], default-features = false }
 rustls = { version = "0.23", features = ["aws_lc_rs"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-serde-saphyr = "2.1.1"
+serde-saphyr = "3.0.0"
 tabled = "0.22"
 tempfile = "3"
 thiserror = "2.0"

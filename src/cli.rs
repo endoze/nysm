@@ -325,13 +325,14 @@ async fn delete(client: &dyn QuerySecrets, args: &Delete) -> Result<(), NysmErro
 }
 
 /// YAML parsing options that keep values typed the way nysm has always read
-/// them: YAML 1.2 booleans only, `0755` and `1_000` stay strings, last
+/// them: YAML 1.2 booleans only, `0755`, `1_000` and `0XFF` stay strings, last
 /// duplicate key wins, and errors carry no snippet of the (secret) input.
 fn yaml_parse_options() -> serde_saphyr::Options {
   serde_saphyr::options! {
     duplicate_keys: serde_saphyr::DuplicateKeyPolicy::LastWins,
     leading_zero_numbers_as_strings: true,
-    underscored_numbers_as_strings: true,
+    allow_numeric_underscores: false,
+    lowercase_radix_prefixes_only: true,
     strict_booleans: true,
     non_finite_float_policy: serde_saphyr::options::NonFiniteFloatPolicy::PassThrough,
     with_snippet: false,
@@ -655,7 +656,7 @@ banana: true
 
     #[test]
     fn from_yaml_to_json_keeps_yaml_1_1_scalars_as_strings() -> TestResult {
-      let yaml_string = "a: yes\nb: off\nc: 0755\nd: 1_000\ne: true\nf: 42\n";
+      let yaml_string = "a: yes\nb: off\nc: 0755\nd: 1_000\ne: true\nf: 42\ng: 0XFF\n";
       let expected = serde_json::to_string_pretty(&json!({
         "a": "yes",
         "b": "off",
@@ -663,6 +664,7 @@ banana: true
         "d": "1_000",
         "e": true,
         "f": 42,
+        "g": "0XFF",
       }))?;
 
       let result = reformat_data(yaml_string, &DataFormat::Yaml, &DataFormat::Json)?;
