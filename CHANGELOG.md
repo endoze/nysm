@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.5](https://github.com/endoze/nysm/compare/v0.3.4...v0.3.5) - 2026-12-26
+
+### Other
+
+- Merge pull request #61 from endoze/dependabot/cargo/cargo-fefa37af9f
+- trim debug info in the dev profile
+
 ## [0.3.1](https://github.com/endoze/nysm/compare/v0.3.0...v0.3.1) - 2026-11-18
 
 ### Other
