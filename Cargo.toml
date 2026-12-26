@@ -59,3 +59,9 @@ futures = "0.3.33"
 [profile.dist]
 inherits = "release"
 lto = "thin"
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
